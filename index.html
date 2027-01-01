@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ماشین حساب وصول مالیات</title>
+    
+    
+    
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-form { display: grid; gap: 14px; }
+      .x-field { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-field label { font: var(--type-label); color: var(--text-primary); }
+      .x-field small { font: var(--type-caption); color: var(--text-secondary); }
+      .x-row { display: flex; gap: 8px; align-items: stretch; min-width: 0; }
+      .x-form > *, .x-field, .x-field > *, .x-results > *, .x-actions > * { min-width: 0; }
+      .x-input { width: 100%; }
+      .x-input {
+        flex: 1; min-width: 0; min-height: 56px; padding: 10px 14px;
+        border-radius: var(--r-s); border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on); color: var(--text-primary);
+        font: var(--type-heading); font-variant-numeric: tabular-nums;
+        text-align: left; direction: ltr;
+      }
+      .x-input:focus { outline: 2px solid var(--fill-primary); outline-offset: 1px; }
+      .x-input[aria-invalid="true"] { border-color: var(--fill-system-red); }
+      .x-suffix {
+        display: inline-flex; align-items: center; padding: 0 14px; min-width: var(--tap);
+        justify-content: center; border-radius: var(--r-s); border: 1px solid var(--stroke-secondary);
+        font: var(--type-label); color: var(--text-secondary);
+      }
+      .x-unit {
+        min-height: var(--tap); padding: 8px 12px; border-radius: var(--r-s);
+        border: 1px solid var(--stroke-primary); background: var(--fill-primary-on);
+        color: var(--text-primary); font: var(--type-label);
+      }
+      .x-unitrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: var(--type-label); color: var(--text-secondary); }
+      .x-errors { display: grid; gap: 6px; }
+      .x-errors:empty { display: none; }
+      .x-errors p {
+        padding: 10px 14px; border-radius: var(--r-s); font: var(--type-small);
+        border: 1px solid var(--fill-system-red); color: var(--text-primary);
+      }
+      .x-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .x-card { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: var(--r-l); background: var(--fill-tertiary); }
+      .x-card--wide { grid-column: 1 / -1; background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-card__label { font: var(--type-small); color: var(--text-secondary); }
+      .x-card--wide .x-card__label { color: var(--text-primary-on); opacity: 0.8; }
+      .x-card__fig { font: var(--type-figure); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .x-card--wide .x-card__fig { font: var(--type-display); }
+      .x-card__unit { font: var(--type-caption); color: var(--text-secondary); }
+      .x-card--wide .x-card__unit { color: var(--text-primary-on); opacity: 0.8; }
+      .x-bar { height: 12px; border-radius: var(--r-pill); background: var(--fill-primary-on); overflow: hidden; margin-top: 6px; }
+      .x-bar span { display: block; height: 100%; width: 0; border-radius: var(--r-pill); background: var(--fill-system-green); transition: width var(--dur-draw) var(--ease-out); }
+      .x-formula {
+        padding: 14px 16px; border-radius: var(--r-m); border: 1px solid var(--stroke-secondary);
+        font: var(--type-body); line-height: 1.9; font-variant-numeric: tabular-nums;
+      }
+      .x-formula p + p { margin-top: 4px; }
+      .x-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .x-actions .btn { justify-content: center; min-height: 48px; font: var(--type-label); cursor: pointer; }
+      .x-status { font: var(--type-small); color: var(--text-secondary); min-height: 1.5em; }
+      @media (max-width: 380px) { .x-results { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">ویژه کارشناسان امور مالیاتی</p>
+            <h1>ماشین حساب وصول مالیات</h1>
+            <p class="hero__sub">وصول واقعی و درصد تحقق سهمیه، پس از کسر سهم عوارض شهرداری از ارزش افزوده.</p>
+          </div>
+        </section>
+
+        <section class="section" id="inputs">
+          <div class="head">
+            <h2>ارقام را وارد کنید؛ نتیجه همزمان محاسبه می‌شود.</h2>
+            <p class="head__sub">ارقام فارسی و انگلیسی و جداکننده هزارگان هر دو پذیرفته می‌شوند.</p>
+          </div>
+          <div class="x-form">
+            <div class="x-unitrow">
+              <label for="unit">واحد مبالغ:</label>
+              <select id="unit" class="x-unit">
+                <option>ریال</option>
+                <option>تومان</option>
+                <option>میلیون ریال</option>
+                <option>میلیارد ریال</option>
+                <option>میلیون تومان</option>
+                <option selected>میلیارد تومان</option>
+              </select>
+            </div>
+            <div class="x-field">
+              <label for="quota">سهمیه وصول</label>
+              <div class="x-row"><input id="quota" class="x-input" type="text" inputmode="decimal" autocomplete="off" placeholder="۰" /><span class="x-suffix" data-unit></span></div>
+            </div>
+            <div class="x-field">
+              <label for="total">کل مبلغ وصول شده</label>
+              <div class="x-row"><input id="total" class="x-input" type="text" inputmode="decimal" autocomplete="off" placeholder="۰" /><span class="x-suffix" data-unit></span></div>
+            </div>
+            <div class="x-field">
+              <label for="vat">سهم مالیات بر ارزش افزوده از مبلغ وصول شده</label>
+              <div class="x-row"><input id="vat" class="x-input" type="text" inputmode="decimal" autocomplete="off" placeholder="۰" /><span class="x-suffix" data-unit></span></div>
+            </div>
+            <div class="x-field">
+              <label for="pct">درصد عوارض از مبلغ ارزش افزوده</label>
+              <div class="x-row"><input id="pct" class="x-input" type="text" inputmode="decimal" autocomplete="off" value="۴۰" /><span class="x-suffix">٪</span></div>
+              <small>پیش‌فرض ۴۰٪، قابل تغییر</small>
+            </div>
+            <div class="x-errors" id="errors" role="alert" aria-live="polite"></div>
+            <div class="x-actions">
+              <button type="button" class="btn" id="sample">نمونه</button>
+              <button type="button" class="btn" id="reset">پاک کردن</button>
+              <button type="button" class="btn" id="copy">کپی نتیجه</button>
+            </div>
+            <p class="x-status" id="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="section" id="results">
+          <div class="head"><h2>نتیجه محاسبه</h2></div>
+          <div class="x-results" aria-live="polite">
+            <div class="x-card x-card--wide">
+              <span class="x-card__label">درصد تحقق سهمیه</span>
+              <span class="x-card__fig" id="r-pct">—</span>
+              <div class="x-bar" role="progressbar" aria-label="درصد تحقق سهمیه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><span id="bar-fill"></span></div>
+            </div>
+            <div class="x-card">
+              <span class="x-card__label">وصول واقعی مالیات</span>
+              <span class="x-card__fig" id="r-real">—</span>
+              <span class="x-card__unit" data-unit></span>
+            </div>
+            <div class="x-card">
+              <span class="x-card__label">مبلغ عوارض (شهرداری) کسر شده</span>
+              <span class="x-card__fig" id="r-duty">—</span>
+              <span class="x-card__unit" data-unit></span>
+            </div>
+            <div class="x-card">
+              <span class="x-card__label" id="r-rem-label">باقیمانده تا سهمیه</span>
+              <span class="x-card__fig" id="r-rem">—</span>
+              <span class="x-card__unit" data-unit></span>
+            </div>
+            <div class="x-card">
+              <span class="x-card__label">سهمیه وصول</span>
+              <span class="x-card__fig" id="r-quota">—</span>
+              <span class="x-card__unit" data-unit></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="formula">
+          <div class="head"><h2>محاسبه گام به گام</h2></div>
+          <div class="x-formula" id="steps"><p>برای دیدن فرمول، ارقام را وارد کنید.</p></div>
+          <p class="fineprint">درصدها تا دو رقم اعشار گرد می‌شوند. اطلاعات فقط در همین صفحه نگه داشته می‌شود و ذخیره نمی‌شود.</p>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>ماشین حساب وصول مالیات</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"
+          ><span class="hark-mark"></span><span>built by hark</span></a
+        >
+      </footer>
+    </div>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var F = { quota: $("quota"), total: $("total"), vat: $("vat"), pct: $("pct") };
+        var FA = "۰۱۲۳۴۵۶۷۸۹", AR = "٠١٢٣٤٥٦٧٨٩";
+
+        function toEn(s) {
+          return String(s).replace(/[۰-۹]/g, function (d) { return FA.indexOf(d); })
+            .replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); });
+        }
+        function clean(s) {
+          // English digits, one dot as decimal point
+          s = toEn(s).replace(/[٫\/]/g, ".").replace(/[^0-9.]/g, "");
+          var i = s.indexOf(".");
+          if (i !== -1) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "");
+          return s;
+        }
+        function parse(el) {
+          var s = clean(el.value);
+          if (s === "" || s === ".") return null;
+          return parseFloat(s);
+        }
+        function faDigits(s) { return String(s).replace(/[0-9]/g, function (d) { return FA[d]; }); }
+        function groupClean(s, group) {
+          var parts = s.split(".");
+          var int = parts[0].replace(/^0+(?=\d)/, "");
+          if (group) int = int.replace(/\B(?=(\d{3})+(?!\d))/g, "٬");
+          var out = int + (parts.length > 1 ? "٫" + parts[1] : "");
+          return faDigits(out);
+        }
+        function fmtAmount(n) {
+          return n.toLocaleString("fa-IR", { maximumFractionDigits: 2 });
+        }
+        function fmtPct(n) {
+          return n.toLocaleString("fa-IR", { maximumFractionDigits: 2, useGrouping: true }) + "٪";
+        }
+
+        function reformat(el, group) {
+          var caret = el.selectionStart == null ? el.value.length : el.selectionStart;
+          // count significant chars before caret
+          var before = clean(el.value.slice(0, caret)).length;
+          var c = clean(el.value);
+          var out = groupClean(c, group);
+          el.value = out;
+          var pos = 0, seen = 0;
+          while (pos < out.length && seen < before) {
+            if (/[۰-۹٫]/.test(out[pos])) seen++;
+            pos++;
+          }
+          if (document.activeElement === el) {
+            try { el.setSelectionRange(pos, pos); } catch (e) {}
+          }
+        }
+
+        function setUnits() {
+          var u = $("unit").value;
+          document.querySelectorAll("[data-unit]").forEach(function (n) { n.textContent = u; });
+        }
+
+        var last = null;
+
+        function compute() {
+          var q = parse(F.quota), t = parse(F.total), v = parse(F.vat), p = parse(F.pct);
+          var errs = [];
+          Object.keys(F).forEach(function (k) { F[k].removeAttribute("aria-invalid"); });
+          if (q !== null && !(q > 0)) { errs.push("سهمیه وصول باید بیشتر از صفر باشد."); F.quota.setAttribute("aria-invalid", "true"); }
+          if (t !== null && v !== null && v > t) { errs.push("سهم ارزش افزوده نمی‌تواند از کل مبلغ وصول شده بیشتر باشد."); F.vat.setAttribute("aria-invalid", "true"); }
+          if (p !== null && (p < 0 || p > 100)) { errs.push("درصد عوارض باید بین ۰ تا ۱۰۰ باشد."); F.pct.setAttribute("aria-invalid", "true"); }
+
+          var box = $("errors");
+          box.innerHTML = "";
+          errs.forEach(function (m) { var e = document.createElement("p"); e.textContent = m; box.appendChild(e); });
+
+          var ready = q !== null && t !== null && v !== null && p !== null && errs.length === 0;
+          if (!ready) { render(null); last = null; return; }
+
+          var duty = v * p / 100;
+          var real = t - duty;
+          var ach = real / q * 100;
+          var rem = q - real;
+          last = { q: q, t: t, v: v, p: p, duty: duty, real: real, ach: ach, rem: rem };
+          render(last);
+        }
+
+        function render(r) {
+          if (!r) {
+            ["r-pct", "r-real", "r-duty", "r-rem", "r-quota"].forEach(function (id) { $(id).textContent = "—"; });
+            $("r-rem-label").textContent = "باقیمانده تا سهمیه";
+            $("bar-fill").style.width = "0";
+            $("bar").setAttribute("aria-valuenow", "0");
+            var s = $("steps"); s.innerHTML = "";
+            var p = document.createElement("p"); p.textContent = "برای دیدن فرمول، همه ارقام را درست وارد کنید."; s.appendChild(p);
+            return;
+          }
+          var ach = Math.round(r.ach * 100) / 100;
+          $("r-pct").textContent = fmtPct(ach);
+          var w = Math.max(0, Math.min(100, ach));
+          $("bar-fill").style.width = w + "%";
+          $("bar").setAttribute("aria-valuenow", String(w));
+          $("r-real").textContent = fmtAmount(r.real);
+          $("r-duty").textContent = fmtAmount(r.duty);
+          $("r-quota").textContent = fmtAmount(r.q);
+          if (r.rem < 0) {
+            $("r-rem-label").textContent = "مازاد بر سهمیه";
+            $("r-rem").textContent = fmtAmount(Math.abs(r.rem));
+          } else {
+            $("r-rem-label").textContent = "باقیمانده تا سهمیه";
+            $("r-rem").textContent = fmtAmount(r.rem);
+          }
+          var lines = stepLines(r);
+          var s = $("steps"); s.innerHTML = "";
+          lines.forEach(function (l) { var p = document.createElement("p"); p.textContent = l; s.appendChild(p); });
+        }
+
+        function stepLines(r) {
+          var A = fmtAmount, P = function (n) { return fmtPct(Math.round(n * 100) / 100); };
+          var remLine = r.rem < 0
+            ? "مازاد بر سهمیه: " + A(r.real) + " − " + A(r.q) + " = " + A(Math.abs(r.rem))
+            : "باقیمانده تا سهمیه: " + A(r.q) + " − " + A(r.real) + " = " + A(r.rem);
+          return [
+            "وصول واقعی: " + A(r.t) + " − (" + A(r.v) + " × " + P(r.p) + ") = " + A(r.real),
+            "مبلغ عوارض: " + A(r.v) + " × " + P(r.p) + " = " + A(r.duty),
+            "درصد تحقق: " + A(r.real) + " ÷ " + A(r.q) + " × ۱۰۰ = " + P(r.ach),
+            remLine
+          ];
+        }
+
+        function summary(r) {
+          var u = $("unit").value, A = fmtAmount, P = function (n) { return fmtPct(Math.round(n * 100) / 100); };
+          return [
+            "ماشین حساب وصول مالیات",
+            "سهمیه وصول: " + A(r.q) + " " + u,
+            "کل مبلغ وصول شده: " + A(r.t) + " " + u,
+            "سهم ارزش افزوده: " + A(r.v) + " " + u,
+            "درصد عوارض از ارزش افزوده: " + P(r.p),
+            "",
+            "مبلغ عوارض (شهرداری): " + A(r.duty) + " " + u,
+            "وصول واقعی مالیات: " + A(r.real) + " " + u,
+            "درصد تحقق سهمیه: " + P(r.ach),
+            (r.rem < 0 ? "مازاد بر سهمیه: " + A(Math.abs(r.rem)) : "باقیمانده تا سهمیه: " + A(r.rem)) + " " + u,
+            "",
+            "محاسبه: " + A(r.t) + " − (" + A(r.v) + " × " + P(r.p) + ") = " + A(r.real)
+          ].join("\n");
+        }
+
+        var statusTimer;
+        function status(msg) {
+          $("status").textContent = msg;
+          clearTimeout(statusTimer);
+          statusTimer = setTimeout(function () { $("status").textContent = ""; }, 3000);
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        Object.keys(F).forEach(function (k) {
+          F[k].addEventListener("input", function () { reformat(F[k], k !== "pct"); compute(); });
+        });
+        $("unit").addEventListener("change", setUnits);
+
+        $("sample").addEventListener("click", function () {
+          F.quota.value = "۱۰۰"; F.total.value = "۱۰۰"; F.vat.value = "۶۰"; F.pct.value = "۴۰";
+          compute(); status("نمونه ۱۰۰ / ۱۰۰ / ۶۰ / ۴۰٪ وارد شد.");
+        });
+        $("reset").addEventListener("click", function () {
+          F.quota.value = ""; F.total.value = ""; F.vat.value = ""; F.pct.value = "۴۰";
+          compute(); status("فرم پاک شد."); F.quota.focus();
+        });
+        $("copy").addEventListener("click", function () {
+          if (!last) { status("ابتدا همه ارقام را درست وارد کنید."); return; }
+          var text = summary(last);
+          var done = function () { status("نتیجه کپی شد."); };
+          var fail = function () { if (fallbackCopy(text)) done(); else status("کپی انجام نشد."); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fail);
+          } else fail();
+        });
+
+        setUnits();
+        compute();
+      })();
+    </script>
+  </body>
+</html>
