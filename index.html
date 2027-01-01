@@ -4,12 +4,62 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ماشین حساب وصول مالیات</title>
-    
-    
-    
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0b" />
     <link rel="stylesheet" href="hark.css" />
-    <link rel="stylesheet" href="hark-hero.css" />
     <style>
+      /* Dark theme: fixed, whatever the system or saved theme */
+      :root, :root[data-theme="light"], :root[data-theme="dark"] {
+        color-scheme: dark;
+        --x-accent: #34d399;
+        --x-accent-soft: #10251e;
+        --x-card: #17171a;
+        --x-card-2: #1f1f23;
+        --text-primary: #f2f2f4;
+        --text-secondary: #a9a9b0;
+        --text-primary-on: #0a0a0b;
+        --fill-primary: #f2f2f4;
+        --fill-primary-on: #0a0a0b;
+        --fill-tertiary: #17171a;
+        --stroke-primary: rgb(255 255 255 / 0.16);
+        --stroke-secondary: rgb(255 255 255 / 0.08);
+        --fill-system-red: #f1555b;
+        --hero-surface: linear-gradient(135deg, #141416 0%, #0f1a16 100%);
+        --hero-text: #f2f2f4;
+        --hero-scrim-strong: transparent;
+        --hero-scrim-soft: transparent;
+        --hero-scrim-side: transparent;
+        --sans: "Vazirmatn", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      }
+      html, body { background: var(--fill-primary-on); color: var(--text-primary); }
+      .hero { border: 1px solid var(--stroke-secondary); box-shadow: none; }
+      .hero__eyebrow { color: var(--x-accent); }
+      .btn { background: var(--x-card-2); color: var(--text-primary); border-color: var(--stroke-primary); }
+      .btn:hover { border-color: var(--x-accent); }
+      .btn:focus-visible { outline: 2px solid var(--x-accent); outline-offset: 2px; }
+      .x-key { display: grid; gap: 8px; padding: 20px; border-radius: var(--r-l); background: var(--x-card); border: 1px solid var(--stroke-secondary); }
+      .x-key__label { font: var(--type-small); color: var(--text-secondary); }
+      .x-key__fig { font: var(--type-display); color: var(--x-accent); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .x-table-wrap { border-radius: var(--r-l); background: var(--x-card); border: 1px solid var(--stroke-secondary); overflow: hidden; }
+      .x-table { width: 100%; border-collapse: collapse; font: var(--type-body); }
+      .x-table caption { caption-side: top; text-align: right; padding: 14px 16px 6px; font: var(--type-caption); color: var(--text-secondary); }
+      .x-table th, .x-table td { padding: 14px 16px; border-top: 1px solid var(--stroke-secondary); vertical-align: middle; }
+      .x-table thead th { font: var(--type-caption); color: var(--text-secondary); border-top: 0; padding-top: 10px; padding-bottom: 10px; }
+      .x-table th { text-align: right; font-weight: var(--weight-regular); color: var(--text-primary); }
+      .x-table td { text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .x-table thead th:last-child { text-align: left; }
+      .x-table td b { font-weight: var(--weight-medium); font-size: var(--size-body); }
+      .x-table tr.x-hl td b { font-size: var(--size-heading); }
+      .x-table td small { font: var(--type-caption); color: var(--text-secondary); margin-inline-start: 6px; }
+      .x-table tr.x-sep th, .x-table tr.x-sep td { border-top: 1px solid var(--stroke-primary); }
+      .x-table tr.x-hl th, .x-table tr.x-hl td { background: var(--x-accent-soft); }
+      .x-table tr.x-hl th { font-weight: var(--weight-medium); box-shadow: inset -3px 0 0 var(--x-accent); }
+      .x-table tr.x-hl td b { color: var(--x-accent); }
+      @media (max-width: 420px) {
+        .x-table th, .x-table td { padding: 12px; }
+        .x-table th { font-size: var(--size-small); }
+        .x-table td { white-space: normal; }
+      }
       .x-form { display: grid; gap: 14px; }
       .x-field { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-l); background: var(--fill-tertiary); }
       .x-field label { font: var(--type-label); color: var(--text-primary); }
@@ -24,7 +74,7 @@
         font: var(--type-heading); font-variant-numeric: tabular-nums;
         text-align: left; direction: ltr;
       }
-      .x-input:focus { outline: 2px solid var(--fill-primary); outline-offset: 1px; }
+      .x-input:focus { outline: 2px solid var(--x-accent); outline-offset: 1px; }
       .x-input[aria-invalid="true"] { border-color: var(--fill-system-red); }
       .x-suffix {
         display: inline-flex; align-items: center; padding: 0 14px; min-width: var(--tap);
@@ -43,17 +93,9 @@
         padding: 10px 14px; border-radius: var(--r-s); font: var(--type-small);
         border: 1px solid var(--fill-system-red); color: var(--text-primary);
       }
-      .x-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .x-card { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: var(--r-l); background: var(--fill-tertiary); }
-      .x-card--wide { grid-column: 1 / -1; background: var(--fill-primary); color: var(--text-primary-on); }
-      .x-card__label { font: var(--type-small); color: var(--text-secondary); }
-      .x-card--wide .x-card__label { color: var(--text-primary-on); opacity: 0.8; }
-      .x-card__fig { font: var(--type-figure); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-      .x-card--wide .x-card__fig { font: var(--type-display); }
-      .x-card__unit { font: var(--type-caption); color: var(--text-secondary); }
-      .x-card--wide .x-card__unit { color: var(--text-primary-on); opacity: 0.8; }
-      .x-bar { height: 12px; border-radius: var(--r-pill); background: var(--fill-primary-on); overflow: hidden; margin-top: 6px; }
-      .x-bar span { display: block; height: 100%; width: 0; border-radius: var(--r-pill); background: var(--fill-system-green); transition: width var(--dur-draw) var(--ease-out); }
+      .x-results { display: grid; gap: 12px; }
+      .x-bar { height: 12px; border-radius: var(--r-pill); background: var(--x-card-2); border: 1px solid var(--stroke-secondary); overflow: hidden; margin-top: 4px; }
+      .x-bar span { display: block; height: 100%; width: 0; border-radius: var(--r-pill); background: var(--x-accent); transition: width var(--dur-draw) var(--ease-out); }
       .x-formula {
         padding: 14px 16px; border-radius: var(--r-m); border: 1px solid var(--stroke-secondary);
         font: var(--type-body); line-height: 1.9; font-variant-numeric: tabular-nums;
@@ -62,14 +104,13 @@
       .x-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .x-actions .btn { justify-content: center; min-height: 48px; font: var(--type-label); cursor: pointer; }
       .x-status { font: var(--type-small); color: var(--text-secondary); min-height: 1.5em; }
-      @media (max-width: 380px) { .x-results { grid-template-columns: 1fr; } }
     </style>
   <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#166534">
+<meta name="theme-color" content="#0b0f0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="وصول مالیات">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
   <body>
@@ -130,30 +171,27 @@
         <section class="section" id="results">
           <div class="head"><h2>نتیجه محاسبه</h2></div>
           <div class="x-results" aria-live="polite">
-            <div class="x-card x-card--wide">
-              <span class="x-card__label">درصد تحقق سهمیه</span>
-              <span class="x-card__fig" id="r-pct">—</span>
+            <div class="x-key">
+              <span class="x-key__label">درصد تحقق سهمیه</span>
+              <span class="x-key__fig" id="r-pct">—</span>
               <div class="x-bar" role="progressbar" aria-label="درصد تحقق سهمیه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><span id="bar-fill"></span></div>
             </div>
-            <div class="x-card">
-              <span class="x-card__label">وصول واقعی مالیات</span>
-              <span class="x-card__fig" id="r-real">—</span>
-              <span class="x-card__unit" data-unit></span>
-            </div>
-            <div class="x-card">
-              <span class="x-card__label">مبلغ عوارض (شهرداری) کسر شده</span>
-              <span class="x-card__fig" id="r-duty">—</span>
-              <span class="x-card__unit" data-unit></span>
-            </div>
-            <div class="x-card">
-              <span class="x-card__label" id="r-rem-label">باقیمانده تا سهمیه</span>
-              <span class="x-card__fig" id="r-rem">—</span>
-              <span class="x-card__unit" data-unit></span>
-            </div>
-            <div class="x-card">
-              <span class="x-card__label">سهمیه وصول</span>
-              <span class="x-card__fig" id="r-quota">—</span>
-              <span class="x-card__unit" data-unit></span>
+            <div class="x-table-wrap">
+              <table class="x-table">
+                <thead>
+                  <tr><th scope="col">شرح</th><th scope="col">مقدار</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">سهمیه وصول</th><td><b id="t-quota">—</b><small data-unit></small></td></tr>
+                  <tr><th scope="row">کل مبلغ وصول شده</th><td><b id="t-total">—</b><small data-unit></small></td></tr>
+                  <tr><th scope="row">سهم مالیات بر ارزش افزوده</th><td><b id="t-vat">—</b><small data-unit></small></td></tr>
+                  <tr><th scope="row">درصد عوارض</th><td><b id="t-pctv">—</b><small>از ارزش افزوده</small></td></tr>
+                  <tr><th scope="row">مبلغ عوارض (شهرداری) کسر شده</th><td><b id="t-duty">—</b><small data-unit></small></td></tr>
+                  <tr class="x-sep x-hl"><th scope="row">وصول واقعی مالیات</th><td><b id="t-real">—</b><small data-unit></small></td></tr>
+                  <tr class="x-hl"><th scope="row">درصد تحقق سهمیه</th><td><b id="t-ach">—</b><small>از سهمیه</small></td></tr>
+                  <tr><th scope="row" id="t-rem-label">باقیمانده تا سهمیه</th><td><b id="t-rem">—</b><small data-unit></small></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -258,8 +296,8 @@
 
         function render(r) {
           if (!r) {
-            ["r-pct", "r-real", "r-duty", "r-rem", "r-quota"].forEach(function (id) { $(id).textContent = "—"; });
-            $("r-rem-label").textContent = "باقیمانده تا سهمیه";
+            ["r-pct", "t-quota", "t-total", "t-vat", "t-pctv", "t-duty", "t-real", "t-ach", "t-rem"].forEach(function (id) { $(id).textContent = "—"; });
+            $("t-rem-label").textContent = "باقیمانده تا سهمیه";
             $("bar-fill").style.width = "0";
             $("bar").setAttribute("aria-valuenow", "0");
             var s = $("steps"); s.innerHTML = "";
@@ -271,15 +309,19 @@
           var w = Math.max(0, Math.min(100, ach));
           $("bar-fill").style.width = w + "%";
           $("bar").setAttribute("aria-valuenow", String(w));
-          $("r-real").textContent = fmtAmount(r.real);
-          $("r-duty").textContent = fmtAmount(r.duty);
-          $("r-quota").textContent = fmtAmount(r.q);
+          $("t-quota").textContent = fmtAmount(r.q);
+          $("t-total").textContent = fmtAmount(r.t);
+          $("t-vat").textContent = fmtAmount(r.v);
+          $("t-pctv").textContent = fmtPct(Math.round(r.p * 100) / 100);
+          $("t-duty").textContent = fmtAmount(r.duty);
+          $("t-real").textContent = fmtAmount(r.real);
+          $("t-ach").textContent = fmtPct(ach);
           if (r.rem < 0) {
-            $("r-rem-label").textContent = "مازاد بر سهمیه";
-            $("r-rem").textContent = fmtAmount(Math.abs(r.rem));
+            $("t-rem-label").textContent = "مازاد بر سهمیه";
+            $("t-rem").textContent = fmtAmount(Math.abs(r.rem));
           } else {
-            $("r-rem-label").textContent = "باقیمانده تا سهمیه";
-            $("r-rem").textContent = fmtAmount(r.rem);
+            $("t-rem-label").textContent = "باقیمانده تا سهمیه";
+            $("t-rem").textContent = fmtAmount(r.rem);
           }
           var lines = stepLines(r);
           var s = $("steps"); s.innerHTML = "";
@@ -301,20 +343,23 @@
 
         function summary(r) {
           var u = $("unit").value, A = fmtAmount, P = function (n) { return fmtPct(Math.round(n * 100) / 100); };
-          return [
-            "ماشین حساب وصول مالیات",
-            "سهمیه وصول: " + A(r.q) + " " + u,
-            "کل مبلغ وصول شده: " + A(r.t) + " " + u,
-            "سهم ارزش افزوده: " + A(r.v) + " " + u,
-            "درصد عوارض از ارزش افزوده: " + P(r.p),
-            "",
-            "مبلغ عوارض (شهرداری): " + A(r.duty) + " " + u,
-            "وصول واقعی مالیات: " + A(r.real) + " " + u,
-            "درصد تحقق سهمیه: " + P(r.ach),
-            (r.rem < 0 ? "مازاد بر سهمیه: " + A(Math.abs(r.rem)) : "باقیمانده تا سهمیه: " + A(r.rem)) + " " + u,
-            "",
-            "محاسبه: " + A(r.t) + " − (" + A(r.v) + " × " + P(r.p) + ") = " + A(r.real)
-          ].join("\n");
+          var rows = [
+            ["سهمیه وصول", A(r.q) + " " + u],
+            ["کل مبلغ وصول شده", A(r.t) + " " + u],
+            ["سهم مالیات بر ارزش افزوده", A(r.v) + " " + u],
+            ["درصد عوارض", P(r.p)],
+            ["مبلغ عوارض کسر شده", A(r.duty) + " " + u],
+            ["وصول واقعی مالیات", A(r.real) + " " + u],
+            ["درصد تحقق سهمیه", P(r.ach)],
+            [r.rem < 0 ? "مازاد بر سهمیه" : "باقیمانده تا سهمیه", A(Math.abs(r.rem)) + " " + u]
+          ];
+          var w = rows.reduce(function (m, x) { return Math.max(m, x[0].length); }, 4);
+          var pad = function (s) { return s + new Array(w - s.length + 1).join(" "); };
+          var line = new Array(w + 24).join("─");
+          return ["ماشین حساب وصول مالیات", line, pad("شرح") + " | مقدار", line]
+            .concat(rows.map(function (x) { return pad(x[0]) + " | " + x[1]; }))
+            .concat([line, "محاسبه: " + A(r.t) + " − (" + A(r.v) + " × " + P(r.p) + ") = " + A(r.real)])
+            .join("\n");
         }
 
         var statusTimer;
