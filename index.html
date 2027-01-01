@@ -64,7 +64,14 @@
       .x-status { font: var(--type-small); color: var(--text-secondary); min-height: 1.5em; }
       @media (max-width: 380px) { .x-results { grid-template-columns: 1fr; } }
     </style>
-  </head>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#166534">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="وصول مالیات">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
   <body>
     <div class="page" id="top">
       <main class="main">
@@ -355,5 +362,6 @@
         compute();
       })();
     </script>
-  </body>
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
+</body>
 </html>
